@@ -1,0 +1,207 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  background-color: #ffd6e7;
+}
+/* Сама карточка с формой */
+main {
+  max-width: 380px;
+  margin: 32px auto;
+  padding: 28px;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(105, 32, 62, 0.1);
+  animation: card-appear 350ms ease-out;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input[type="email"],
+input[type="password"],
+button {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #bd7a93;
+  border-radius: 10px;
+}
+
+button {
+  background-color: #fff0f5;
+  color: #69203e;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  background-color: #a32358;
+  border-color: #a32358;
+  color: white;
+}
+
+/* Тут создание сердечка и линий */
+.heart-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 24px;
+}
+
+/* Линии по бокам от сердечка*/
+.heart-divider::before,
+.heart-divider::after {
+  content: "";
+  width: 52px;
+  height: 1px;
+  background-color: #e6a5bd;
+}
+.heart {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  background-color: #a32358;
+  transform: rotate(-45deg);
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: inherit;
+}
+
+.heart::before {
+  top: -5px;
+  left: 0;
+}
+
+.heart::after {
+  top: 0;
+  left: 5px;
+}
+
+/* Главный заголовок */
+h1 {
+  text-align: center;
+  color: #69203e;
+  margin: 0 0 18px;
+}
+
+/* Оформление шапки */
+header {
+  padding: 16px 20px 0;
+  color: #69203e;
+  font-weight: 600;
+}
+
+/*Подвал страницы */
+footer {
+  margin-top: auto;
+  padding: 0 16px 20px;
+  color: #69203e;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Для телефонов и узкого экрана отсупы*/
+@media (max-width: 480px) {
+  main {
+    margin: 24px 16px;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+}
+
+/* Подсветка для эмэйла и пароля*/
+input[type="email"],
+input[type="password"],
+button {
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+/* Подсветка поля вход*/
+input[type="email"]:focus,
+input[type="password"]:focus {
+  border-color: #a32358;
+  outline: 2px solid #a32358;
+  outline-offset: 2px;
+}
+button[type="submit"]:hover {
+  background-color: #821b46;
+    position: relative;
+}
+/* и для входа др способами*/
+button[type="button"]:hover {
+  background-color: #ffd6e7;
+}
+
+/* Оформление сохранить сессию*/
+#remember {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  accent-color: #a32358;
+}
+#remember:checked {
+  box-shadow: 0 0 0 3px #ffd6e7;
+}
+
+/* Анимация карточки */
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main {
+    animation: none;
+  }
+}
+
+/* Анимация сердечек))*/
+.heart-confetti {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  pointer-events: none;
+  animation: heart-fly 800ms ease-out forwards;
+}
+@keyframes heart-fly {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(-45deg);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift)), -80px) rotate(-45deg);
+  }
+}
+
+button:focus-visible,
+#remember:focus-visible {
+  outline: 2px solid #a32358;
+  outline-offset: 3px;
+}
